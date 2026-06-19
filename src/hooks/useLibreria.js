@@ -32,7 +32,24 @@ export function useLibreria() {
     localStorage.setItem(CHIAVE_STORAGE, JSON.stringify(libreria));
   }, [libreria]);
 
-  //TODO aggiungi libro
+  function aggiungiLibro(datiLibro) {
+    setLibreria(prev => {
+      if (prev.some(libro => libro.id === datiLibro.id)) {
+        return prev;
+      }
+      return [
+        ...prev,
+        {
+          id: datiLibro.id,
+          titolo: datiLibro.titolo,
+          autore: datiLibro.autore,
+          anno: datiLibro.anno,
+          copertina: datiLibro.copertina || null,
+          stato: STATI.DA_LEGGERE
+        }
+      ];
+    });
+  }
 
   function rimuoviLibro(id) {
     setLibreria(prev => prev.filter(libro => libro.id !== id));
@@ -45,4 +62,20 @@ export function useLibreria() {
   function isInLibreria(id) {
     return libreria.some(libro => libro.id === id);
   }
+
+  const statistiche = {
+    totale: libreria.length,
+    letti: libreria.filter(libro => libro.stato === STATI.LETTO).length,
+    inLettura: libreria.filter(libro => libro.stato === STATI.IN_LETTURA).length,
+    daLeggere: libreria.filter(libro => libro.stato === STATI.DA_LEGGERE).length
+  };
+
+  return {
+    libreria,
+    statistiche,
+    aggiungiLibro,
+    rimuoviLibro,
+    cambiaStato,
+    isInLibreria
+  };
 }
