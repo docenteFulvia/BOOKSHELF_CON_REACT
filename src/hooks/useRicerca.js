@@ -10,10 +10,12 @@ export function useRicerca() {
   async function handleCerca(query) {
     console.log('handleCerca ingresso');
     setInCaricamento(true);
+    setUltimaQuery(query);
+    setErrore(null);
 
     try {
       const libri = await cercaLibri(query);
-      console.log('libri = ', libri);
+      setRisultati(libri);
     } catch (error) {
       console.error(error);
     } finally {
@@ -21,9 +23,19 @@ export function useRicerca() {
     }
   }
 
+  function handleChiudiRisultati() {
+    setRisultati([]);
+    setErrore(null);
+    setUltimaQuery('');
+  }
+
   // fine funzioni metto return
   return {
+    risultati,
     inCaricamento,
-    handleCerca
+    errore,
+    ultimaQuery,
+    handleCerca,
+    handleChiudiRisultati
   };
 }

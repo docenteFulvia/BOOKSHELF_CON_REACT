@@ -14,7 +14,7 @@ function App() {
       <Header />
       <Nav />
       <Routes>
-        <Route path="/cerca" element={<Cerca />}></Route>
+        <Route path="/cerca" element={<Cerca aggiungiLibro={aggiungiLibro} isInLibreria={isInLibreria} />}></Route>
       </Routes>
 
       <Footer />
