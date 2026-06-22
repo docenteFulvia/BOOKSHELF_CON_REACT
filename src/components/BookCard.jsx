@@ -24,7 +24,7 @@ export default function BookCard({libro, modalita, onAggiungi, onRimuovi, onCamb
   const etichetta = ETICHETTE_STATO[libro.stato];
 
   return (
-    <div className={`libro-card${inUscita}?' card-in-uscita' : ''}`}>
+    <div className={`libro-card${inUscita ? ' card-in-uscita' : ''}`}>
       {copertina}
 
       <div className="libro-info">

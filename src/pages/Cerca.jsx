@@ -5,7 +5,6 @@ import {useRicerca} from '../hooks/useRicerca';
 import RisultatiRicerca from '../components/RisultatiRicerca';
 export default function Cerca({aggiungiLibro, isInLibreria}) {
   const {risultati, inCaricamento, errore, ultimaQuery, handleCerca, handleChiudiRisultati} = useRicerca();
-  console.log('CERCA.JSX RISULTATI = ', risultati);
 
   return (
     <main>

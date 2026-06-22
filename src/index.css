@@ -119,7 +119,7 @@ nav:not(footer nav) {
   padding: 0 2rem;
 }
 
-nav a:not(footer nav) {
+nav a:not(footer nav a) {
   color: var(--colore-sfondo);
   text-decoration: none;
   padding: 0.9rem 1.2rem;

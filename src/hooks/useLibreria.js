@@ -56,7 +56,7 @@ export function useLibreria() {
   }
 
   function cambiaStato(id, nuovoStato) {
-    libro => (libro.id === id ? {...libro, stato: nuovoStato} : libro);
+    setLibreria(prev => prev.map(libro => (libro.id === id ? {...libro, stato: nuovoStato} : libro)));
   }
 
   function isInLibreria(id) {

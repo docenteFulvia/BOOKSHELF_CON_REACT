@@ -29,7 +29,7 @@ export default function SearchBar({onCerca, inCaricamento}) {
           disabled={inCaricamento}
         />
         <button className="btn btn-primario" onClick={handleCerca} disabled={inCaricamento}>
-          <img src="/img/icons/ricerca.svg" alt="" className="icone-btn" />
+          <img src="/img/icons/ricerca.svg" alt="" className="icona-btn" />
           {inCaricamento ? 'Cercando...' : 'Cerca'}
         </button>
       </div>
